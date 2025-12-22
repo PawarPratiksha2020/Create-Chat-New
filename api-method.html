@@ -1,0 +1,20 @@
+<body>
+  <div class="chat-container">
+  <div class="chat-box" #chatBox (scroll)="onScroll()">
+    <div class="message" *ngFor="let msg of message" [ngClass]="msg.sender==='me'?'my-msg': 'other-msg'" >
+        <div class="msg-content">
+            {{msg.text}}
+            <div class="time">
+               {{msg.createdDate|date:'shortTime'}}
+            </div>
+           
+        </div>
+    </div>
+  </div>
+  <div class="input-user">
+    <!-- <input type="text" placeholder="Type a message" [(ngModel)]="text"/> -->
+    <textarea name="" id="" type="text" placeholder="Enter A Message" [(ngModel)]="text" (keydown.enter)="onEnter($event)"></textarea>
+    <button class="btn btn-success" (click)="sendMessage()" (click)="scrollToBottom()">Send Message</button>
+  </div>
+ </div>  
+</body>
